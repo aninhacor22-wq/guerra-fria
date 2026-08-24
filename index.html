@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revisão — Guerra Fria 2.0</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0b1020;
+            color: #f1f5f9;
+            line-height: 1.6;
+        }
+
+        header {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+            background:
+                linear-gradient(rgba(5, 10, 25, .75), rgba(5, 10, 25, .95)),
+                radial-gradient(circle at 20% 30%, #2563eb, transparent 35%),
+                radial-gradient(circle at 80% 70%, #dc2626, transparent 35%);
+        }
+
+        .hero {
+            max-width: 900px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #1e293b;
+            color: #60a5fa;
+            border: 1px solid #3b82f6;
+            padding: 8px 16px;
+            border-radius: 30px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        h1 span {
+            color: #60a5fa;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 24px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: .3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(15, 23, 42, .95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #334155;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            list-style: none;
+            gap: 5px;
+        }
+
+        nav a {
+            display: block;
+            padding: 15px;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #60a5fa;
+        }
+
+        section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #60a5fa;
+        }
+
+        .section-title p {
+            color: #94a3b8;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #111827;
+            border: 1px solid #263449;
+            border-radius: 16px;
+            padding: 25px;
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #3b82f6;
+            box-shadow: 0 10px 30px rgba(37, 99, 235, .12);
+        }
+
+        .card h3 {
+            color: #93c5fd;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #cbd5e1;
+        }
+
+        .important {
+            border-left: 5px solid #ef4444;
+            background: #171923;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #2563eb;
+        }
+
+        .event {
+            position: relative;
+            padding-left: 60px;
+            margin-bottom: 35px;
+        }
+
+        .event::before {
+            content: "";
+            position: absolute;
+            left: 10px;
+            top: 5px;
+            width: 23px;
+            height: 23px;
+            border-radius: 50%;
+            background: #60a5fa;
+            border: 4px solid #0b1020;
+        }
+
+        .year {
+            color: #60a5fa;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .event h3 {
+            margin: 5px 0;
+        }
+
+        .flashcard-container {
+            display: flex;
+            justify-content: center;
+            perspective: 1000px;
+        }
+
+        .flashcard {
+            width: min(600px, 100%);
+            min-height: 250px;
+            cursor: pointer;
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            min-height: 250px;
+            transition: transform .6s;
+            transform-style: preserve-3d;
+        }
+
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flash-front,
+        .flash-back {
+            position: absolute;
+            width: 100%;
+            min-height: 250px;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #172554, #1e3a8a);
+            border: 1px solid #3b82f6;
+        }
+
+        .flash-front h3 {
+            font-size: 1.8rem;
+        }
+
+        .flash-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, #14532d, #166534);
+        }
+
+        .quiz {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .question {
+            background: #111827;
+            border: 1px solid #263449;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+        }
+
+        .question h3 {
+            margin-bottom: 15px;
+        }
+
+        .option {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 13px;
+            margin: 8px 0;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .option:hover {
+            background: #334155;
+        }
+
+        .option.correct {
+            background: #166534;
+            border-color: #22c55e;
+        }
+
+        .option.wrong {
+            background: #991b1b;
+            border-color: #ef4444;
+        }
+
+        #resultado {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+
+        .tip {
+            background: linear-gradient(135deg, #312e81, #1e40af);
+            padding: 30px;
+            border-radius: 18px;
+            margin-top: 30px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: #060a14;
+            color: #64748b;
+        }
+
+        @media (max-width: 600px) {
+            nav a {
+                padding: 10px 7px;
+                font-size: .85rem;
+            }
+
+            section {
+                padding: 55px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="hero">
+        <div class="tag">📚 SITE DE REVISÃO</div>
+
+        <h1>Guerra Fria <span>2.0</span></h1>
+
+        <p>
+            Prepare-se para a prova entendendo os principais conceitos,
+            acontecimentos, disputas e características da Guerra Fria.
+        </p>
+
+        <a href="#resumo" class="btn">Começar revisão →</a>
+    </div>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="#resumo">Resumo</a></li>
+        <li><a href="#conceitos">Conceitos</a></li>
+        <li><a href="#linha-do-tempo">Linha do tempo</a></li>
+        <li><a href="#flashcards">Flashcards</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+    </ul>
+</nav>
+
+<section id="resumo">
+
+    <div class="section-title">
+        <h2>🧠 Resumo rápido</h2>
+        <p>O que você precisa saber para a prova</p>
+    </div>
+
+    <div class="card important">
+        <h3>O que foi a Guerra Fria?</h3>
+
+        <p>
+            A Guerra Fria foi uma disputa política, econômica, militar,
+            tecnológica e ideológica principalmente entre os Estados Unidos
+            e a União Soviética após a Segunda Guerra Mundial.
+        </p>
+
+        <br>
+
+        <p>
+            Ela ficou conhecida como "fria" porque as duas superpotências
+            evitaram um confronto militar direto em grande escala, enquanto
+            disputavam influência em diferentes regiões do mundo.
+        </p>
+    </div>
+
+    <br>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>🇺🇸 Estados Unidos</h3>
+            <p>
+                Representavam o bloco capitalista e defendiam uma economia
+                baseada principalmente na propriedade privada e no mercado.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>☭ União Soviética</h3>
+            <p>
+                Liderava o bloco socialista e defendia um modelo econômico
+                baseado na propriedade estatal e no planejamento econômico.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>☢️ Corrida armamentista</h3>
+            <p>
+                EUA e URSS desenvolveram enormes arsenais nucleares,
+                criando o medo de uma guerra nuclear.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🚀 Corrida espacial</h3>
+            <p>
+                A competição tecnológica também chegou ao espaço,
+                tornando-se um símbolo da disputa entre as duas potências.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section id="conceitos">
+
+    <div class="section-title">
+        <h2>📖 Conceitos importantes</h2>
+        <p>Memorize estes termos</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Capitalismo</h3>
+            <p>
+                Sistema econômico associado ao bloco liderado pelos EUA,
+                baseado na propriedade privada e na economia de mercado.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Socialismo</h3>
+            <p>
+                Sistema político-econômico associado à União Soviética,
+                caracterizado por forte participação estatal na economia.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>OTAN</h3>
+            <p>
+                Aliança militar criada em 1949 e liderada pelos Estados Unidos.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Pacto de Varsóvia</h3>
+            <p>
+                Aliança militar criada em 1955 sob liderança soviética.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Plano Marshall</h3>
+            <p>
+                Programa de ajuda econômica dos Estados Unidos para a
+                reconstrução de países europeus após a Segunda Guerra Mundial.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Doutrina Truman</h3>
+            <p>
+                Política dos EUA voltada à contenção da expansão da influência
+                soviética e do comunismo.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Guerra por procuração</h3>
+            <p>
+                Conflitos em que grandes potências apoiavam lados diferentes
+                sem necessariamente combaterem diretamente entre si.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Cortina de Ferro</h3>
+            <p>
+                Expressão utilizada para representar a divisão política e
+                ideológica entre a Europa Ocidental e o bloco soviético.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="tip">
+        <h3>💡 Dica para a prova</h3>
+        <p>
+            Pense na Guerra Fria como uma grande disputa por
+            <strong>poder, influência, tecnologia e ideologia</strong>.
+            EUA = bloco capitalista. URSS = bloco socialista.
+        </p>
+    </div>
+
+</section>
+
+<section id="linha-do-tempo">
+
+    <div class="section-title">
+        <h2>⏳ Linha do tempo</h2>
+        <p>Principais acontecimentos</p>
+    </div>
+
+    <div class="timeline">
+
+        <div class="event">
+            <div class="year">1945</div>
+            <h3>Fim da Segunda Guerra Mundial</h3>
+            <p>
+                EUA e URSS emergem como grandes superpotências e começa
+                a crescer a tensão entre os dois blocos.
+            </p>
+        </div>
+
+        <div class="event">
+            <div class="year">1947</div>
+            <h3>Doutrina Truman</h3>
+            <p>
+                Os Estados Unidos adotam uma política de contenção
+                da expansão soviética.
+            </p>
+        </div>
+
+        <div class="event">
+            <div class="year">1948–1949</div>
+            <h3>Bloqueio de Berlim</h3>
+            <p>
+                A URSS bloqueou os acessos terrestres a Berlim Ocidental,
+                e os países ocidentais organizaram uma ponte aérea.
+            </p>
+        </div>
+
+        <div class="event">
+            <div class="year">1949</div>
+            <h3>Criação da OTAN</h3>
+            <p>
+                Países ocidentais formam uma aliança militar liderada
+                pelos Estados Unidos.
+            </p>
+        </div>
+
+        <div class="event">
+            <div class="year">1961</div>
+            <h3>Muro de Berlim</h3>
+            <p>
+                O muro tornou-se um dos maiores símbolos da divisão
+                entre os blocos capitalista e socialista.
+            </p>
+        </div>
+
+        <div class="event">
+            <div class="year">1962</div>
+            <h3>Crise dos Mísseis de Cuba</h3>
+            <p>
+                EUA e URSS chegaram a um dos momentos mais perigosos
+                da Guerra Fria devido à instalação de mísseis soviéticos
+                em Cuba.
+            </p>
+        </div>
+
+        <div class="event">
+            <div class="year">1989</div>
+            <h3>Queda do Muro de Berlim</h3>
+            <p>
+                O muro é derrubado, simbolizando o enfraquecimento
+                do bloco socialista europeu.
+            </p>
+        </div>
+
+        <div class="event">
+            <div class="year">1991</div>
+            <h3>Fim da União Soviética</h3>
+            <p>
+                A dissolução da URSS marca o encerramento tradicional
+                da Guerra Fria.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="flashcards">
+
+    <div class="section-title">
+        <h2>🃏 Flashcards</h2>
+        <p>Clique no cartão para revelar a resposta</p>
+    </div>
+
+    <div class="flashcard-container">
+
+        <div class="flashcard" onclick="virarCard()">
+
+            <div class="flashcard-inner">
+
+                <div class="flash-front">
+                    <h3 id="pergunta">
+                        Qual foi a principal disputa ideológica da Guerra Fria?
+                    </h3>
+                </div>
+
+                <div class="flash-back">
+                    <h3 id="resposta">
+                        Capitalismo, liderado pelos EUA, contra socialismo,
+                        liderado pela URSS.
+                    </h3>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <div style="text-align:center;">
+        <button class="btn" onclick="novoCard()">Próximo flashcard</button>
+    </div>
+
+</section>
+
+<section id="quiz">
+
+    <div class="section-title">
+        <h2>🎯 Quiz</h2>
+        <p>Teste seus conhecimentos</p>
+    </div>
+
+    <div class="quiz">
+
+        <div class="question">
+            <h3>1. Quais eram as duas principais superpotências da Guerra Fria?</h3>
+
+            <button class="option" onclick="responder(this, false)">
+                Alemanha e Japão
+            </button>
+
+            <button class="option" onclick="responder(this, true)">
+                Estados Unidos e União Soviética
+            </button>
+
+            <button class="option" onclick="responder(this, false)">
+                França e Inglaterra
+            </button>
+        </div>
+
+        <div class="question">
+            <h3>2. Qual acontecimento é considerado um símbolo do fim da Guerra Fria?</h3>
+
+            <button class="option" onclick="responder(this, false)">
+                Revolução Francesa
+            </button>
+
+            <button class="option" onclick="responder(this, true)">
+                Queda do Muro de Berlim
+            </button>
+
+            <button class="option" onclick="responder(this, false)">
+                Ataque a Pearl Harbor
+            </button>
+        </div>
+
+        <div class="question">
+            <h3>3. O que foi a corrida espacial?</h3>
+
+            <button class="option" onclick="responder(this, true)">
+                Competição tecnológica entre EUA e URSS pela exploração espacial
+            </button>
+
+            <button class="option" onclick="responder(this, false)">
+                Uma guerra militar ocorrida no espaço
+            </button>
+
+            <button class="option" onclick="responder(this, false)">
+                Uma competição entre países europeus
+            </button>
+        </div>
+
+        <div class="question">
+            <h3>4. Em que ano ocorreu a Crise dos Mísseis de Cuba?</h3>
+
+            <button class="option" onclick="responder(this, false)">
+                1945
+            </button>
+
+            <button class="option" onclick="responder(this, true)">
+                1962
+            </button>
+
+            <button class="option" onclick="responder(this, false)">
+                1989
+            </button>
+        </div>
+
+        <div class="question">
+            <h3>5. Qual organização militar foi criada em 1949?</h3>
+
+            <button class="option" onclick="responder(this, true)">
+                OTAN
+            </button>
+
+            <button class="option" onclick="responder(this, false)">
+                ONU
+            </button>
+
+            <button class="option" onclick="responder(this, false)">
+                Pacto de Varsóvia
+            </button>
+        </div>
+
+        <div id="resultado"></div>
+
+        <div style="text-align:center; margin-top:25px;">
+            <button class="btn" onclick="location.reload()">
+                🔄 Refazer quiz
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>📚 Site de revisão — Guerra Fria 2.0</p>
+    <p>Boa prova! Você consegue! 🚀</p>
+</footer>
+
+<script>
+
+    // -------------------------------
+    // FLASHCARDS
+    // -------------------------------
+
+    const cards = [
+        {
+            pergunta: "Qual foi a principal disputa ideológica da Guerra Fria?",
+            resposta: "Capitalismo, liderado pelos EUA, contra socialismo, liderado pela URSS."
+        },
+        {
+            pergunta: "O que foi a corrida armamentista?",
+            resposta: "A competição entre EUA e URSS pelo desenvolvimento de armas, especialmente armas nucleares."
+        },
+        {
+            pergunta: "O que foi a OTAN?",
+            resposta: "Uma aliança militar criada em 1949, liderada pelos Estados Unidos."
+        },
+        {
+            pergunta: "O que foi o Pacto de Varsóvia?",
+            resposta: "Uma aliança militar criada em 1955 sob liderança da União Soviética."
+        },
+        {
+            pergunta: "O que aconteceu em 1962?",
+            resposta: "A Crise dos Mísseis de Cuba, um dos momentos mais tensos da Guerra Fria."
+        },
+        {
+            pergunta: "Quando caiu o Muro de Berlim?",
+            resposta: "Em 1989, tornando-se um importante símbolo do enfraquecimento do bloco socialista."
+        },
+        {
+            pergunta: "Quando acabou a União Soviética?",
+            resposta: "Em 1991, acontecimento geralmente considerado o fim da Guerra Fria."
+        }
+    ];
+
+    let cardAtual = 0;
+
+    function virarCard() {
+        document.querySelector(".flashcard").classList.toggle("flipped");
+    }
+
+    function novoCard() {
+
+        const card = document.querySelector(".flashcard");
+
+        card.classList.remove("flipped");
+
+        cardAtual++;
+
+        if (cardAtual >= cards.length) {
+            cardAtual = 0;
+        }
+
+        setTimeout(() => {
+
+            document.getElementById("pergunta").textContent =
+                cards[cardAtual].pergunta;
+
+            document.getElementById("resposta").textContent =
+                cards[cardAtual].resposta;
+
+        }, 200);
+
+    }
+
+
+    // -------------------------------
+    // QUIZ
+    // -------------------------------
+
+    let pontos = 0;
+    let respondidas = 0;
+
+    function responder(botao, correta) {
+
+        const pergunta = botao.parentElement;
+
+        // Impede responder a mesma questão várias vezes
+        if (pergunta.dataset.respondida === "true") {
+            return;
+        }
+
+        pergunta.dataset.respondida = "true";
+
+        const botoes = pergunta.querySelectorAll(".option");
+
+        botoes.forEach(btn => {
+            btn.disabled = true;
+        });
+
+        if (correta) {
+
+            botao.classList.add("correct");
+            pontos++;
+
+        } else {
+
+            botao.classList.add("wrong");
+
+            botoes.forEach(btn => {
+
+                if (
+                    btn.getAttribute("onclick") &&
+                    btn.getAttribute("onclick").includes("true")
+                ) {
+                    btn.classList.add("correct");
+                }
+
+            });
+
+        }
+
+        respondidas++;
+
+        if (respondidas === 5) {
+            mostrarResultado();
+        }
+
+    }
+
+
+    function mostrarResultado() {
+
+        const resultado = document.getElementById("resultado");
+
+        let mensagem;
+
+        if (pontos === 5) {
+            mensagem = "🏆 Perfeito! Você está muito preparado!";
+        } else if (pontos >= 4) {
+            mensagem = "🔥 Muito bom! Falta pouco para dominar o assunto!";
+        } else if (pontos >= 3) {
+            mensagem = "👍 Bom trabalho! Revise os pontos que errou.";
+        } else if (pontos >= 1) {
+            mensagem = "📖 Continue estudando! Você vai conseguir.";
+        } else {
+            mensagem = "💪 Hora de revisar o conteúdo novamente!";
+        }
+
+        resultado.innerHTML =
+            `Você acertou <strong>${pontos}/5</strong> questões.<br>${mensagem}`;
+
+    }
+
+</script>
+
+</body>
+</html>
